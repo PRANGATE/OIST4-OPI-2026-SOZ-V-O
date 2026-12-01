@@ -1,0 +1,694 @@
+{
+  "info": {
+    "_postman_id": "f8d8c6b8-3f25-4a2a-a0b1-202612010006",
+    "name": "Sleep Diary API — Lab 6",
+    "description": "Mock REST contract for Sleep Diary variant 25. The current frontend uses localStorage and has no real HTTP API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List sleep entries",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/sleep-entries?days=30",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "sleep-entries"
+          ],
+          "query": [
+            {
+              "key": "days",
+              "value": "30"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response contract\", function () { const data = pm.response.json(); pm.expect(data.sleep_entries).to.be.an('array'); pm.expect(data.count).to.be.a('number'); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success 200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/sleep-entries?days=30",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sleep-entries"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "30"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"sleep_entries\": [\n    {\n      \"id\": 1,\n      \"date\": \"2026-11-30\",\n      \"bed_time\": \"23:00\",\n      \"wake_time\": \"07:00\",\n      \"duration_minutes\": 480,\n      \"quality\": 4,\n      \"notes\": \"Хорошо выспался\"\n    }\n  ],\n  \"count\": 1\n}"
+        }
+      ]
+    },
+    {
+      "name": "Create sleep entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/sleep-entries",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "sleep-entries"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date\": \"2026-12-01\",\n  \"bed_time\": \"22:45\",\n  \"wake_time\": \"06:45\",\n  \"quality\": 5,\n  \"notes\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Response contract\", function () { const data = pm.response.json(); pm.expect(data.id).to.be.a('number'); pm.expect(data.duration_minutes).to.equal(480); pm.environment.set('sleep_entry_id', data.id); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success 201",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/sleep-entries",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sleep-entries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-01\",\n  \"bed_time\": \"22:45\",\n  \"wake_time\": \"06:45\",\n  \"quality\": 5,\n  \"notes\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 2,\n  \"date\": \"2026-12-01\",\n  \"bed_time\": \"22:45\",\n  \"wake_time\": \"06:45\",\n  \"duration_minutes\": 480,\n  \"quality\": 5,\n  \"notes\": \"\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get sleep entry",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/sleep-entries/{{sleep_entry_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "sleep-entries",
+            "{{sleep_entry_id}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response contract\", function () { const data = pm.response.json(); pm.expect(data).to.have.property('date'); pm.expect(data.quality).to.be.within(1,5); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success 200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/sleep-entries/{{sleep_entry_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sleep-entries",
+                "{{sleep_entry_id}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"date\": \"2026-11-30\",\n  \"bed_time\": \"23:00\",\n  \"wake_time\": \"07:00\",\n  \"duration_minutes\": 480,\n  \"quality\": 4,\n  \"notes\": \"Хорошо выспался\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update sleep entry",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/sleep-entries/{{sleep_entry_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "sleep-entries",
+            "{{sleep_entry_id}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quality\": 5,\n  \"notes\": \"Обновлено\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response contract\", function () { const data = pm.response.json(); pm.expect(data.id).to.be.a('number'); pm.expect(data.quality).to.equal(5); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success 200",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/sleep-entries/{{sleep_entry_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sleep-entries",
+                "{{sleep_entry_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quality\": 5,\n  \"notes\": \"Обновлено\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"date\": \"2026-11-30\",\n  \"bed_time\": \"22:30\",\n  \"wake_time\": \"07:00\",\n  \"duration_minutes\": 510,\n  \"quality\": 5,\n  \"notes\": \"Обновлено\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete sleep entry",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/sleep-entries/{{sleep_entry_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "sleep-entries",
+            "{{sleep_entry_id}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response contract\", function () { const data = pm.response.json(); pm.expect(data.message).to.include('deleted'); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success 200",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/sleep-entries/{{sleep_entry_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sleep-entries",
+                "{{sleep_entry_id}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"message\": \"Sleep entry deleted\",\n  \"id\": 1\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get statistics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/statistics?days=7",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "statistics"
+          ],
+          "query": [
+            {
+              "key": "days",
+              "value": "7"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response contract\", function () { const data = pm.response.json(); pm.expect(data.period_days).to.equal(7); pm.expect(data.entries_count).to.be.a('number'); pm.expect(data.average_quality).to.be.within(1,5); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success 200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/statistics?days=7",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "statistics"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "7"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"period_days\": 7,\n  \"entries_count\": 5,\n  \"average_duration_minutes\": 465,\n  \"average_quality\": 4.2\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get settings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "settings"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response contract\", function () { const data = pm.response.json(); pm.expect(data.target_sleep_minutes).to.be.within(60,960); pm.expect(data.reminder_time).to.match(/^([01]\\d|2[0-3]):[0-5]\\d$/); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success 200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/settings",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "settings"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"target_sleep_minutes\": 480,\n  \"reminder_enabled\": true,\n  \"reminder_time\": \"22:30\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update settings",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "settings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target_sleep_minutes\": 510,\n  \"reminder_enabled\": false,\n  \"reminder_time\": \"23:00\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Response contract\", function () { const data = pm.response.json(); pm.expect(data.target_sleep_minutes).to.be.within(60,960); pm.expect(data.reminder_enabled).to.be.a('boolean'); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success 200",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/settings",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "settings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target_sleep_minutes\": 510,\n  \"reminder_enabled\": false,\n  \"reminder_time\": \"23:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"target_sleep_minutes\": 510,\n  \"reminder_enabled\": false,\n  \"reminder_time\": \"23:00\"\n}"
+        }
+      ]
+    }
+  ]
+}
