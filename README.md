@@ -32,6 +32,10 @@
 - [Диаграммы последовательности](docs/behavior/sequence/)
 - [Документация лабораторной №5](docs/wiki/lab5_behavior_modeling.md)
 - [Проверка лабораторной №5](docs/labs/lab5_review.md)
+- [Коллекция Postman (лабораторная работа №6)](docs/api/Sleep_Diary_API.postman_collection.json)
+- [Окружение Postman](docs/api/Sleep_Diary_Mock.postman_environment.json)
+- [Документация API и запуск Mock Server](docs/api/README.md)
+- [Проверка лабораторной №6](docs/labs/lab6_review.md)
 - [Issues](https://github.com/PRANGATE/OIST4-OPI-2026-SOZ-V-O/issues) · [Pull Requests](https://github.com/PRANGATE/OIST4-OPI-2026-SOZ-V-O/pulls) · [Actions](https://github.com/PRANGATE/OIST4-OPI-2026-SOZ-V-O/actions)
 
 ## Структура
@@ -41,7 +45,8 @@
 - `docs/database/` — ER-модель.
 - `docs/use_case/` — Use Case исходник PlantUML и SVG.
 - `docs/behavior/sequence/` — четыре диаграммы последовательности в PlantUML и SVG.
-- `docs/labs/` — сверка требований лабораторных №3–5.
+- `docs/api/` — Postman-коллекция, окружение и документация демонстрационного API.
+- `docs/labs/` — сверка требований лабораторных №3–6.
 
 ## Разработка
 
