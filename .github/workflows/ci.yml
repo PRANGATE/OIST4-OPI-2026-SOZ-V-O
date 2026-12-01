@@ -55,24 +55,59 @@ jobs:
           print("SQLite schema and seed data are valid.")
           PY
 
-      - name: Validate behavior diagrams
+      - name: Install PlantUML
         run: |
-          set -e
-          test -s docs/use_case/use_case_diagram.puml
-          test -s docs/use_case/use_case_diagram.svg
-          for file in docs/behavior/sequence/*.puml docs/behavior/sequence/*.svg; do test -s "$file"; done
-          for file in docs/use_case/*.puml docs/behavior/sequence/*.puml; do
-            grep -q '^@startuml' "$file"
-            grep -q '^@enduml' "$file"
+          sudo apt-get update
+          sudo apt-get install --yes plantuml
+
+      - name: Validate and render PlantUML diagrams
+        run: |
+          set -euo pipefail
+          mapfile -t diagrams < <(find docs/use_case docs/behavior/sequence -type f -name '*.puml' | sort)
+          test "${#diagrams[@]}" -eq 5
+
+          mkdir -p "$RUNNER_TEMP/plantuml-rendered"
+
+          for file in "${diagrams[@]}"; do
+            echo "Checking PlantUML syntax: $file"
+            plantuml -checkonly "$file"
+            plantuml -tsvg -o "$RUNNER_TEMP/plantuml-rendered" "$file"
           done
+
+          rendered_count=$(find "$RUNNER_TEMP/plantuml-rendered" -maxdepth 1 -type f -name '*.svg' | wc -l)
+          test "$rendered_count" -eq 5
+
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          paths = sorted((Path(os.environ["RUNNER_TEMP"]) / "plantuml-rendered").glob("*.svg"))
+          for path in paths:
+              root = ET.parse(path).getroot()
+              assert root.tag.endswith("svg"), f"Invalid rendered SVG: {path}"
+          print(f"PlantUML successfully rendered {len(paths)} SVG diagrams.")
+          PY
+
+      - name: Upload rendered PlantUML diagrams
+        uses: actions/upload-artifact@v4
+        with:
+          name: plantuml-rendered-svg
+          path: ${{ runner.temp }}/plantuml-rendered/*.svg
+          if-no-files-found: error
+
+      - name: Validate committed diagram previews
+        run: |
+          set -euo pipefail
+          test -s docs/use_case/use_case_diagram.svg
+          for file in docs/behavior/sequence/*.svg; do test -s "$file"; done
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           from pathlib import Path
           paths = [Path("docs/use_case/use_case_diagram.svg"), *Path("docs/behavior/sequence").glob("*.svg")]
-          assert len(paths) == 5, f"Expected 5 SVG diagrams, got {len(paths)}"
+          assert len(paths) == 5, f"Expected 5 committed SVG previews, got {len(paths)}"
           for path in paths:
               assert ET.parse(path).getroot().tag.endswith("svg"), f"Invalid SVG: {path}"
-          print("PlantUML source wrappers and SVG XML are valid.")
+          print("All 5 committed SVG previews are valid XML.")
           PY
 
       - name: Check whitespace errors
