@@ -1,0 +1,32 @@
+@startuml
+actor "Пользователь" as User
+participant "Форма" as UI
+participant "script.js" as App
+participant "Notification API" as Notify
+database "localStorage" as Storage
+User -> UI: Включает напоминание и задаёт время
+UI -> App: submit event
+App -> App: Проверить время
+alt Notification API доступен
+ App -> Notify: Проверить permission
+ opt Разрешение не запрошено
+  App -> Notify: requestPermission()
+  Notify --> App: granted / denied
+ end
+ alt Разрешение granted
+  App -> Storage: setItem(REMINDER_KEY, settings)
+  Storage --> App: OK
+  loop Каждые 30 секунд, пока страница открыта
+   App -> App: checkReminder()
+   opt Время совпало, сегодня ещё не отправляли
+    App -> Notify: new Notification()
+    App -> Storage: Сохранить отметку за день
+   end
+  end
+ else Разрешение denied
+  App --> UI: Показать просьбу разрешить уведомления
+ end
+else API не поддерживается
+ App --> UI: Показать предупреждение
+end
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+actor "Пользователь" as User
+participant "Кнопка экспорта" as UI
+participant "script.js" as App
+participant "Браузер" as Browser
+User -> UI: Нажимает Экспорт в CSV
+UI -> App: click event
+App -> App: Проверить наличие записей
+alt Записей нет
+ App --> UI: Показать сообщение Нет данных
+else Записи есть
+ App -> App: Сформировать строки CSV
+ App -> App: Экранировать значения и добавить UTF-8 BOM
+ App -> Browser: Создать Blob и object URL
+ Browser --> App: URL файла
+ App -> Browser: Запустить скачивание
+ Browser --> User: sleep_diary.csv
+ App -> Browser: Освободить object URL
+end
+@enduml

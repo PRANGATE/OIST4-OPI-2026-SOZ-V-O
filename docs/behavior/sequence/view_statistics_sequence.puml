@@ -1,0 +1,16 @@
+@startuml
+actor "Пользователь" as User
+participant "Панель статистики" as UI
+participant "script.js" as App
+collections "Массив записей" as Data
+User -> UI: Выбирает 7 или 30 дней
+UI -> App: change event
+App -> Data: Получить записи
+Data --> App: entries
+App -> App: Определить опорную дату
+App -> App: Отфильтровать период
+App -> App: Рассчитать средние показатели
+App -> App: Подготовить данные графика
+App -> UI: renderStatistics()
+UI --> User: Показать статистику и график
+@enduml
