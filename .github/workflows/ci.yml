@@ -78,9 +78,10 @@ jobs:
           test "$rendered_count" -eq 5
 
           python3 - <<'PY'
+          import os
           import xml.etree.ElementTree as ET
           from pathlib import Path
-          paths = sorted(Path("$RUNNER_TEMP/plantuml-rendered").glob("*.svg"))
+          paths = sorted((Path(os.environ["RUNNER_TEMP"]) / "plantuml-rendered").glob("*.svg"))
           for path in paths:
               root = ET.parse(path).getroot()
               assert root.tag.endswith("svg"), f"Invalid rendered SVG: {path}"
