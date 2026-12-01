@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -86,6 +86,37 @@ jobs:
               root = ET.parse(path).getroot()
               assert root.tag.endswith("svg"), f"Invalid rendered SVG: {path}"
           print(f"PlantUML successfully rendered {len(paths)} SVG diagrams.")
+          PY
+
+      - name: Synchronize rendered SVG previews on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/plantuml-rendered/use_case_diagram.svg" docs/use_case/use_case_diagram.svg
+          cp "$RUNNER_TEMP/plantuml-rendered/add_edit_sleep_entry_sequence.svg" docs/behavior/sequence/add_edit_sleep_entry_sequence.svg
+          cp "$RUNNER_TEMP/plantuml-rendered/view_statistics_sequence.svg" docs/behavior/sequence/view_statistics_sequence.svg
+          cp "$RUNNER_TEMP/plantuml-rendered/configure_reminder_sequence.svg" docs/behavior/sequence/configure_reminder_sequence.svg
+          cp "$RUNNER_TEMP/plantuml-rendered/export_csv_sequence.svg" docs/behavior/sequence/export_csv_sequence.svg
+          if ! git diff --quiet -- docs/use_case/use_case_diagram.svg docs/behavior/sequence; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/use_case/use_case_diagram.svg docs/behavior/sequence/*.svg
+            git commit -m "docs: synchronize rendered PlantUML diagrams"
+            git push
+          fi
+
+      - name: Validate Postman collection and environment
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          collection = json.loads(Path("docs/api/Sleep_Diary_API.postman_collection.json").read_text(encoding="utf-8"))
+          environment = json.loads(Path("docs/api/Sleep_Diary_Mock.postman_environment.json").read_text(encoding="utf-8"))
+          assert collection["info"]["schema"].endswith("/collection/v2.1.0/collection.json")
+          assert len(collection["item"]) == 8
+          assert all(item.get("event") and item.get("response") for item in collection["item"])
+          assert {v["key"] for v in environment["values"]} >= {"base_url", "sleep_entry_id", "target_sleep_minutes"}
+          print("Postman collection and environment are valid.")
           PY
 
       - name: Upload rendered PlantUML diagrams
