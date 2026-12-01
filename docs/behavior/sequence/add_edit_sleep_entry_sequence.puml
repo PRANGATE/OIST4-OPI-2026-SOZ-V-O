@@ -1,0 +1,24 @@
+@startuml
+actor "Пользователь" as User
+participant "Форма HTML" as UI
+participant "script.js" as App
+database "localStorage" as Storage
+User -> UI: Заполняет поля и нажимает Сохранить
+UI -> App: submit event
+App -> App: Валидация и calculateDuration()
+alt Данные корректны
+ App -> App: Создать или обновить запись
+ App -> Storage: setItem(STORAGE_KEY, entries)
+ alt Успешно
+  Storage --> App: OK
+  App -> UI: Обновить список, статистику и цель
+  UI --> User: Показать результат
+ else Ошибка хранилища
+  Storage --> App: Исключение
+  App -> App: Восстановить прежние записи
+  App --> UI: Показать ошибку
+ end
+else Ошибка валидации
+ App --> UI: Показать сообщение
+end
+@enduml

@@ -20,26 +20,28 @@
 
 Серверная часть не требуется. Откройте файл `index.html` в современном браузере. Данные хранятся локально в браузере и не отправляются на сервер.
 
-## Структура
-
-- `index.html` — разметка интерфейса.
-- `style.css` — адаптивное оформление.
-- `script.js` — логика приложения и локальное хранилище.
-- `.github/workflows/ci.yml` — автоматическая проверка при push и Pull Request.
-- `database/schema.sql` — нормализованная схема SQLite.
-- `database/seed_data.sql` — демонстрационные данные.
-- `database/normalization.md` — обоснование нормализации до 3NF.
-- `docs/database/er_diagram.svg` — ER-диаграмма.
-- `docs/database/er_diagram.puml` — исходник диаграммы PlantUML.
-
 ## Материалы лабораторных работ
 
 - [План проекта (лабораторная работа №2)](PLAN_PROJECT.md)
+- [Процесс разработки (лабораторная работа №3)](WIKI_Процесс_разработки.md)
+- [Проверка лабораторной №3](docs/labs/lab3_review.md)
 - [База данных и нормализация (лабораторная работа №4)](database/normalization.md)
 - [ER-диаграмма SVG](docs/database/er_diagram.svg)
-- [Задачи проекта (Issues)](https://github.com/PRANGATE/OIST4-OPI-2026-SOZ-V-O/issues)
-- [Pull Requests](https://github.com/PRANGATE/OIST4-OPI-2026-SOZ-V-O/pulls)
-- [GitHub Actions](https://github.com/PRANGATE/OIST4-OPI-2026-SOZ-V-O/actions)
+- [Проверка лабораторной №4](docs/labs/lab4_review.md)
+- [Use Case диаграмма](docs/use_case/use_case_diagram.svg)
+- [Диаграммы последовательности](docs/behavior/sequence/)
+- [Документация лабораторной №5](docs/wiki/lab5_behavior_modeling.md)
+- [Проверка лабораторной №5](docs/labs/lab5_review.md)
+- [Issues](https://github.com/PRANGATE/OIST4-OPI-2026-SOZ-V-O/issues) · [Pull Requests](https://github.com/PRANGATE/OIST4-OPI-2026-SOZ-V-O/pulls) · [Actions](https://github.com/PRANGATE/OIST4-OPI-2026-SOZ-V-O/actions)
+
+## Структура
+
+- `index.html`, `style.css`, `script.js` — приложение.
+- `database/` — схема SQLite, тестовые данные и нормализация.
+- `docs/database/` — ER-модель.
+- `docs/use_case/` — Use Case исходник PlantUML и SVG.
+- `docs/behavior/sequence/` — четыре диаграммы последовательности в PlantUML и SVG.
+- `docs/labs/` — сверка требований лабораторных №3–5.
 
 ## Разработка
 

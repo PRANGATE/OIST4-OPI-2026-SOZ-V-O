@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+actor "Пользователь" as User
+rectangle "Дневник сна (вариант 25)" {
+ usecase "Создать запись о сне" as Add
+ usecase "Просмотреть записи" as View
+ usecase "Редактировать запись" as Edit
+ usecase "Удалить запись" as Delete
+ usecase "Статистика за 7/30 дней" as Stats
+ usecase "Настроить цель сна" as Goal
+ usecase "Настроить напоминание" as Reminder
+ usecase "Экспортировать CSV" as Export
+ usecase "Сохранить в localStorage" as Store
+}
+User -- Add
+User -- View
+User -- Edit
+User -- Delete
+User -- Stats
+User -- Goal
+User -- Reminder
+User -- Export
+Add .> Store : <<include>>
+Edit .> Store : <<include>>
+Delete .> Store : <<include>>
+Goal .> Store : <<include>>
+Reminder .> Store : <<include>>
+@enduml
